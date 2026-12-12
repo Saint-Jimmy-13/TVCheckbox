@@ -12,6 +12,17 @@ Originally created as a university Web Technologies (LTW) project and modernized
 - **Title Details**: View release date, content rating, runtime, genres, production companies, cast, rating, plot summary, and a Wikipedia lookup link.
 - **Personal Lists**: Add or remove titles from your **Favorites** and **Watched** lists, persisted in PostgreSQL (`JSONB`).
 - **Out-of-the-Box Demo Mode**: Runs immediately with a built-in demo catalog when `TMDB_API_KEY` is not set; plug in a free TMDB API key in `.env` for live TMDB data.
+- **GitHub Pages Static Demo**: Includes a standalone client-side build in `docs/` (using browser `localStorage`, built-in demo catalog, and optional in-browser TMDB key) ready for GitHub Pages.
+
+## Live Demo (GitHub Pages)
+
+The `docs/` directory contains a static, subpath-safe demo version of TV Checkbox that runs directly on GitHub Pages without PHP or PostgreSQL (accounts and lists are saved in your browser's `localStorage`, with a 1-click **Try Demo** button and optional in-browser TMDB API key support).
+
+To enable it after pushing to GitHub:
+1. Open your repository **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
+3. Select branch **`main`** and folder **`/docs`**, then click **Save**.
+4. Your live demo will be available at `https://<your-username>.github.io/TVCheckbox/`.
 
 ## Tech Stack
 
@@ -61,7 +72,8 @@ Originally created as a university Web Technologies (LTW) project and modernized
 TVCheckbox/
 ├── db/
 │   └── init.sql                 # PostgreSQL schema (utente & dataset tables)
-├── public/                      # Web root
+├── docs/                        # Static GitHub Pages demo (localStorage + demo/TMDB catalog)
+├── public/                      # PHP web root
 │   ├── index.php                # Authenticated dashboard
 │   ├── home.html                # Public landing page
 │   ├── logout.php               # Session teardown

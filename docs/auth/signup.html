@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <title>TV Checkbox — Sign Up</title>
+    <style>
+        body {
+            background: url("../assets/images/wallpaper.jpeg") center / cover no-repeat fixed;
+            min-height: 100vh;
+        }
+        .auth-card {
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.96);
+        }
+    </style>
+</head>
+<body>
+    <section class="min-vh-100 d-flex align-items-center py-4">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+                    <div class="card auth-card shadow-lg">
+                        <div class="card-body p-4 p-md-5">
+                            <h2 class="text-uppercase text-center mb-4">Create an Account</h2>
+                            <div id="auth-error" class="alert alert-danger d-none" role="alert"></div>
+                            <form id="signup-form" name="signinform">
+                                <div class="mb-3">
+                                    <label class="form-label" for="nome-cognome">Full Name</label>
+                                    <input type="text" id="nome-cognome" class="form-control form-control-lg" name="nome-cognome" autocomplete="name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="email">Email</label>
+                                    <input type="email" id="email" class="form-control form-control-lg" name="email" autocomplete="email" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="username">Username</label>
+                                    <input type="text" id="username" class="form-control form-control-lg" name="username" autocomplete="username" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="pwd">Password</label>
+                                    <div class="input-group input-group-lg">
+                                        <input type="password" id="pwd" class="form-control" name="password" autocomplete="new-password" required>
+                                        <button type="button" class="btn btn-outline-secondary" id="toggle-pwd" aria-label="Show password">
+                                            <i class="fa-solid fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <div class="form-text">At least 6 characters, including uppercase, lowercase, and a number.</div>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label" for="pwd2">Confirm Password</label>
+                                    <div class="input-group input-group-lg">
+                                        <input type="password" id="pwd2" class="form-control" name="password2" autocomplete="new-password" required>
+                                        <button type="button" class="btn btn-outline-secondary" id="toggle-pwd2" aria-label="Show confirm password">
+                                            <i class="fa-solid fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="d-grid mb-3">
+                                    <button type="submit" class="btn btn-warning btn-lg fw-bold text-dark">Register</button>
+                                </div>
+                                <div class="text-center small">
+                                    Already have an account? <a href="./login.html">Log in</a>
+                                    &middot;
+                                    <a href="../index.html">Back to home</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/demo-backend.js"></script>
+    <script src="../assets/js/auth.js"></script>
+</body>
+</html>

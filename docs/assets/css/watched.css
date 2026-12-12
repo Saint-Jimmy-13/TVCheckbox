@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Lobster&display=swap');
+
+:root {
+    --watched-color: rgb(12, 160, 229);
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: url("../images/mattoni.jpg") center / cover fixed;
+}
+
+.page-header {
+    background: url("../images/a1.jpg") center / cover;
+    min-height: 68px;
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid rgba(12, 160, 229, 0.45);
+}
+
+.page-header h1 {
+    color: var(--watched-color);
+    font-family: 'Lobster', cursive;
+    font-size: 2rem;
+    margin: 0;
+}
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 1.25rem;
+    padding: 1.75rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.watched-list-item {
+    border-radius: 10px;
+    padding: 0.6rem;
+    background-color: rgba(17, 17, 17, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: transform 0.2s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.watched-list-item:hover {
+    transform: translateY(-5px);
+}
+
+.btn-item {
+    width: 100%;
+    border-radius: 8px;
+    padding: 0.35rem 0.5rem;
+    margin-bottom: 0.5rem;
+    background-color: var(--watched-color);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.82rem;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-item:hover {
+    background-color: #0284c7;
+}
+
+.watched-item-thumbnail {
+    cursor: pointer;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.watched-item-thumbnail img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    display: block;
+}
+
+.watched-item-label p {
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    color: #fff;
+    margin: 0.6rem 0 0.15rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #f3f4f6;
+    background: rgba(17, 17, 17, 0.78);
+    padding: 3rem 1.5rem;
+    border-radius: 12px;
+}

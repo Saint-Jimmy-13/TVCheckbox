@@ -1,0 +1,143 @@
+:root {
+    --main-color: rgb(226, 182, 22);
+    --watched-color: rgb(12, 160, 229);
+    --favorites-color: #dc2626;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: url("../images/black-dark-vintage-pattern-943.jpg") repeat;
+    color: #fff;
+}
+
+.subpage-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    background: rgba(17, 17, 17, 0.92);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.details-title {
+    text-align: center;
+    margin-bottom: 1.75rem;
+}
+
+.details-title h1 {
+    color: var(--main-color);
+    font-weight: 700;
+}
+
+.details-layout {
+    display: flex;
+    gap: 2.5rem;
+    align-items: flex-start;
+    background: rgba(17, 17, 17, 0.78);
+    padding: 2rem;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.details-poster {
+    flex: 0 0 290px;
+}
+
+.details-poster img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+    display: block;
+}
+
+.description {
+    flex: 1;
+}
+
+.table-info {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+}
+
+.table-info td {
+    color: #f3f4f6;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    line-height: 1.55;
+}
+
+.table-info b {
+    color: var(--main-color);
+}
+
+.link-btn {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    justify-content: flex-end;
+}
+
+.action-btn {
+    padding: 0.65rem 1.05rem;
+    font-weight: 600;
+    border-radius: 8px;
+    border: none;
+    white-space: nowrap;
+}
+
+#preferiti {
+    background-color: var(--favorites-color);
+    color: #fff;
+}
+
+#preferiti.is-active {
+    background-color: #7f1d1d;
+    border: 1px solid #fca5a5;
+}
+
+#guardati {
+    background-color: var(--watched-color);
+    color: #fff;
+}
+
+#guardati.is-active {
+    background-color: #075985;
+    border: 1px solid #7dd3fc;
+}
+
+#wiki {
+    background-color: #f8fafc;
+    color: #111;
+}
+
+.status-feedback {
+    margin-top: 1rem;
+    min-height: 1.4rem;
+    text-align: right;
+    color: var(--main-color);
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .details-layout {
+        flex-direction: column;
+        align-items: center;
+        padding: 1.25rem;
+    }
+
+    .details-poster {
+        flex: none;
+        width: 220px;
+    }
+
+    .link-btn {
+        justify-content: center;
+    }
+}
