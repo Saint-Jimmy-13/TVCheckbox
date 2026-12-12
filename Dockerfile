@@ -16,4 +16,15 @@ WORKDIR /var/www/html
 COPY src/ /var/www/html/src/
 COPY public/ /var/www/html/public/
 
-RUN chown -R www-data:www-data /var/www/html
+RUN printf '%s\n' \
+    'ServerTokens Prod' \
+    'ServerSignature Off' \
+    '<IfModule mod_headers.c>' \
+    '    Header always set X-Content-Type-Options "nosniff"' \
+    '    Header always set X-Frame-Options "SAMEORIGIN"' \
+    '    Header always set Referrer-Policy "strict-origin-when-cross-origin"' \
+    '</IfModule>' \
+    > /etc/apache2/conf-available/security-headers.conf \
+    && a2enconf security-headers \
+    && chown -R root:www-data /var/www/html \
+    && chmod -R u=rwX,g=rX,o=rX /var/www/html

@@ -342,7 +342,8 @@
         const cleanUser = String(username || "").trim();
         const cleanEmail = String(email || "").trim().toLowerCase();
 
-        if (users[cleanUser]) {
+        const existingKey = Object.keys(users).find((k) => k.toLowerCase() === cleanUser.toLowerCase());
+        if (existingKey) {
             return { ok: false, error: "That username is already taken. Please choose another one." };
         }
         for (const existing of Object.values(users)) {
@@ -367,23 +368,32 @@
         localStorage.removeItem(SESSION_KEY);
     }
 
+    function sanitizeImageUrl(url) {
+        const clean = String(url || "").trim();
+        if (clean.startsWith("data:image/svg+xml;charset=UTF-8,") || clean.startsWith("https://image.tmdb.org/t/p/")) {
+            return clean;
+        }
+        return "";
+    }
+
     function sanitizeList(items) {
         if (!Array.isArray(items)) return [];
         const seen = new Set();
         const out = [];
         for (const entry of items) {
+            if (out.length >= 500) break;
             if (!entry || !entry.id || !entry.title) continue;
             const mediaType = entry.mediaType === "tv" ? "tv" : "movie";
             const key = `${mediaType}:${entry.id}`;
             if (seen.has(key)) continue;
             seen.add(key);
             out.push({
-                id: String(entry.id),
+                id: String(entry.id).slice(0, 40),
                 mediaType,
-                title: String(entry.title),
-                image: String(entry.image || ""),
-                releaseDate: String(entry.releaseDate || ""),
-                rating: String(entry.rating || "N/A"),
+                title: String(entry.title).slice(0, 200),
+                image: sanitizeImageUrl(entry.image),
+                releaseDate: String(entry.releaseDate || "").slice(0, 20),
+                rating: String(entry.rating || "N/A").slice(0, 10),
             });
         }
         return out;

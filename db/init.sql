@@ -15,3 +15,6 @@ CREATE TABLE IF NOT EXISTS dataset (
     favorites JSONB NOT NULL DEFAULT '[]'::jsonb,
     updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE UNIQUE INDEX IF NOT EXISTS utente_email_lower_idx ON utente (LOWER(email));
+CREATE UNIQUE INDEX IF NOT EXISTS utente_username_lower_idx ON utente (LOWER(username));

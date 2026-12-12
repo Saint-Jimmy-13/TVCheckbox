@@ -6,11 +6,13 @@ declare(strict_types=1);
  */
 header('Content-Type: image/svg+xml; charset=utf-8');
 header('Cache-Control: public, max-age=86400');
+header("Content-Security-Policy: default-src 'none'");
+header('X-Content-Type-Options: nosniff');
 
-$title = trim((string) ($_GET['title'] ?? 'TVCheckbox'));
-$year = preg_replace('/[^0-9]/', '', (string) ($_GET['year'] ?? ''));
+$title = mb_substr(trim((string) ($_GET['title'] ?? 'TVCheckbox')), 0, 100);
+$year = substr((string) preg_replace('/[^0-9]/', '', (string) ($_GET['year'] ?? '')), 0, 4);
 $type = ($_GET['type'] ?? 'movie') === 'tv' ? 'TV SERIES' : 'MOVIE';
-$rating = trim((string) ($_GET['rating'] ?? ''));
+$rating = mb_substr(trim((string) ($_GET['rating'] ?? '')), 0, 10);
 
 $c1 = preg_match('/^#[0-9a-fA-F]{6}$/', (string) ($_GET['c1'] ?? '')) ? (string) $_GET['c1'] : '#c87f28';
 $c2 = preg_match('/^#[0-9a-fA-F]{6}$/', (string) ($_GET['c2'] ?? '')) ? (string) $_GET['c2'] : '#111827';

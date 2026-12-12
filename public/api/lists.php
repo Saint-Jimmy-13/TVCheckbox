@@ -6,6 +6,18 @@ require_once dirname(__DIR__, 2) . '/src/db.php';
 $username = require_api_auth();
 header('Content-Type: application/json; charset=utf-8');
 
+function sanitize_image_url(string $url): string
+{
+    $url = trim($url);
+    if (
+        str_starts_with($url, '/api/poster.php?')
+        || str_starts_with($url, 'https://image.tmdb.org/t/p/')
+    ) {
+        return mb_substr($url, 0, 500);
+    }
+    return '';
+}
+
 /**
  * Normalizes and deduplicates a list of movie/TV entries before persisting.
  */
@@ -18,11 +30,14 @@ function sanitize_list(mixed $items): array
     $seen = [];
     $clean = [];
     foreach ($items as $entry) {
+        if (count($clean) >= 500) {
+            break;
+        }
         if (!is_array($entry)) {
             continue;
         }
-        $id = trim((string) ($entry['id'] ?? ''));
-        $title = trim((string) ($entry['title'] ?? ''));
+        $id = mb_substr(trim((string) ($entry['id'] ?? '')), 0, 40);
+        $title = mb_substr(trim((string) ($entry['title'] ?? '')), 0, 200);
         if ($id === '' || $title === '') {
             continue;
         }
@@ -37,9 +52,9 @@ function sanitize_list(mixed $items): array
             'id' => $id,
             'mediaType' => $mediaType,
             'title' => $title,
-            'image' => (string) ($entry['image'] ?? ''),
-            'releaseDate' => (string) ($entry['releaseDate'] ?? ''),
-            'rating' => (string) ($entry['rating'] ?? 'N/A'),
+            'image' => sanitize_image_url((string) ($entry['image'] ?? '')),
+            'releaseDate' => mb_substr((string) ($entry['releaseDate'] ?? ''), 0, 20),
+            'rating' => mb_substr((string) ($entry['rating'] ?? 'N/A'), 0, 10),
         ];
     }
 
@@ -65,6 +80,13 @@ try {
     }
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $contentType = strtolower((string) ($_SERVER['CONTENT_TYPE'] ?? ''));
+        if (!str_contains($contentType, 'application/json') || !verify_same_origin()) {
+            http_response_code(403);
+            echo json_encode(['error' => 'Invalid request origin or content type']);
+            exit;
+        }
+
         $rawBody = file_get_contents('php://input');
         $payload = json_decode((string) $rawBody, true);
 

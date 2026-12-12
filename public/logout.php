@@ -3,6 +3,13 @@ declare(strict_types=1);
 
 require_once dirname(__DIR__) . '/src/db.php';
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !verify_same_origin()) {
+    http_response_code(403);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode(['error' => 'Invalid request origin']);
+    exit;
+}
+
 start_app_session();
 $_SESSION = [];
 

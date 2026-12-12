@@ -21,6 +21,11 @@ function renderCarousel(items) {
     indicatorsEl.innerHTML = "";
     innerEl.innerHTML = "";
 
+    if (!items || !items.length) {
+        innerEl.innerHTML = '<div class="carousel-item active"><div class="loading-state">No featured titles available.</div></div>';
+        return;
+    }
+
     items.forEach((item, index) => {
         const indicator = document.createElement("button");
         indicator.type = "button";

@@ -321,7 +321,18 @@ switch ($action) {
         $query = trim((string) ($_GET['q'] ?? ''));
         $type = (string) ($_GET['type'] ?? 'all');
         if ($query === '') {
-            echo json_encode(['source' => 'tmdb', 'items' => []]);
+            $fallbackEndpoint = $type === 'tv' ? '/tv/popular' : '/movie/popular';
+            $fallbackType = $type === 'tv' ? 'tv' : 'movie';
+            $data = tmdb_request($fallbackEndpoint, ['page' => 1], $apiKey);
+            if ($data === null) {
+                serve_demo_response($action);
+                exit;
+            }
+            $items = array_map(
+                static fn(array $r): array => normalize_tmdb_list_item($r, $fallbackType),
+                array_slice($data['results'] ?? [], 0, 20)
+            );
+            echo json_encode(['source' => 'tmdb', 'items' => $items]);
             exit;
         }
 

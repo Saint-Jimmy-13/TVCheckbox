@@ -36,12 +36,32 @@ function get_db(): PDO
 function start_app_session(): void
 {
     if (session_status() === PHP_SESSION_NONE) {
+        $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
         session_set_cookie_params([
             'httponly' => true,
             'samesite' => 'Lax',
+            'secure' => $isHttps,
         ]);
         session_start();
     }
+}
+
+/**
+ * Verifies same-origin for state-changing requests when an Origin header is sent.
+ */
+function verify_same_origin(): bool
+{
+    $origin = trim((string) ($_SERVER['HTTP_ORIGIN'] ?? ''));
+    if ($origin === '') {
+        return true;
+    }
+    $host = trim((string) ($_SERVER['HTTP_HOST'] ?? ''));
+    $originHost = (string) parse_url($origin, PHP_URL_HOST);
+    $originPort = parse_url($origin, PHP_URL_PORT);
+    $originAuthority = $originPort ? ($originHost . ':' . $originPort) : $originHost;
+
+    return $host !== '' && strcasecmp($originAuthority, $host) === 0;
 }
 
 /**

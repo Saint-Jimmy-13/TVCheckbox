@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['signup_submit'])) {
 }
 
 $fullName = trim((string) ($_POST['nome-cognome'] ?? ''));
-$email = trim((string) ($_POST['email'] ?? ''));
+$email = strtolower(trim((string) ($_POST['email'] ?? '')));
 $username = trim((string) ($_POST['username'] ?? ''));
 $password = (string) ($_POST['password'] ?? '');
 $password2 = (string) ($_POST['password2'] ?? '');
@@ -39,7 +39,7 @@ if ($fullName === '' || $email === '' || $username === '' || $password === '') {
     try {
         $pdo = get_db();
 
-        $check = $pdo->prepare('SELECT email, username FROM utente WHERE email = :email OR username = :username');
+        $check = $pdo->prepare('SELECT email, username FROM utente WHERE LOWER(email) = LOWER(:email) OR LOWER(username) = LOWER(:username)');
         $check->execute([':email' => $email, ':username' => $username]);
         $existing = $check->fetch();
 
