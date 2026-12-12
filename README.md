@@ -1,28 +1,21 @@
 # TV Checkbox
 
-A web application to discover movies and TV series, inspect title details, and keep personal **Favorites** and **Watched** lists backed by PostgreSQL.
+A web application to discover movies and TV series, inspect title details, and manage personal **Favorites** and **Watched** lists backed by PostgreSQL.
 
 Originally created as a university Web Technologies (LTW) project and modernized for PHP 8.2, PostgreSQL 16, and the [TMDB API](https://www.themoviedb.org/).
 
+> **Live Demo (GitHub Pages):** [https://saint-jimmy-13.github.io/TVCheckbox/](https://saint-jimmy-13.github.io/TVCheckbox/)
+> *(Use the 1-click **Try Demo** button, log in with `demo` / `Demo123`, or register a local browser account.)*
+
 ## Features
 
-- **User Authentication**: Account registration and login with `password_hash` / `password_verify` and session-based route protection.
+- **User Authentication**: Account registration and login with `password_hash` / `password_verify`, case-insensitive username/email uniqueness, and session-based route protection.
 - **Discovery Dashboard**: Featured carousel of popular movies & TV series plus a Top Classics grid.
 - **Search & Category Browsing**: Search across all titles or filter specifically by Movies or TV Series, plus quick views for *Most Popular Movies*, *Most Popular TV Series*, and *Coming Soon*.
 - **Title Details**: View release date, content rating, runtime, genres, production companies, cast, rating, plot summary, and a Wikipedia lookup link.
-- **Personal Lists**: Add or remove titles from your **Favorites** and **Watched** lists, persisted in PostgreSQL (`JSONB`).
-- **Out-of-the-Box Demo Mode**: Runs immediately with a built-in demo catalog when `TMDB_API_KEY` is not set; plug in a free TMDB API key in `.env` for live TMDB data.
-- **GitHub Pages Static Demo**: Includes a standalone client-side build in `docs/` (using browser `localStorage`, built-in demo catalog, and optional in-browser TMDB key) ready for GitHub Pages.
-
-## Live Demo (GitHub Pages)
-
-The `docs/` directory contains a static, subpath-safe demo version of TV Checkbox that runs directly on GitHub Pages without PHP or PostgreSQL (accounts and lists are saved in your browser's `localStorage`, with a 1-click **Try Demo** button and optional in-browser TMDB API key support).
-
-To enable it after pushing to GitHub:
-1. Open your repository **Settings → Pages**.
-2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
-3. Select branch **`main`** and folder **`/docs`**, then click **Save**.
-4. Your live demo will be available at `https://<your-username>.github.io/TVCheckbox/`.
+- **Personal Lists**: Add or remove titles from your **Favorites** and **Watched** lists, persisted in PostgreSQL (`JSONB`) with server-side deduplication.
+- **Out-of-the-Box Demo Mode**: Runs immediately with a built-in 24-title demo catalog when `TMDB_API_KEY` is not set; add a free TMDB API key in `.env` for live TMDB data.
+- **GitHub Pages Static Demo**: Includes a standalone client-side build in `docs/` (browser `localStorage`, built-in demo catalog, and optional in-browser TMDB key).
 
 ## Tech Stack
 
@@ -33,38 +26,57 @@ To enable it after pushing to GitHub:
 
 ## Quick Start (Docker)
 
-1. Copy the example environment file:
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Saint-Jimmy-13/TVCheckbox.git
+   cd TVCheckbox
+   ```
+
+2. *(Optional)* Create a `.env` file to customize ports, database credentials, or enable live TMDB data:
    ```bash
    cp .env.example .env
    ```
-   *(Optional)* Add a free API key from [TMDB API Settings](https://www.themoviedb.org/settings/api) to `TMDB_API_KEY` in `.env` (supports either a v3 API key or a v4 Read Access Token). Leave it empty to use the built-in demo catalog.
+   To use live data from [TMDB](https://www.themoviedb.org/settings/api), set `TMDB_API_KEY` in `.env` (supports either a v3 API key or a v4 Read Access Token). Leave it empty to use the built-in demo catalog.
 
-2. Start the app and PostgreSQL database:
+3. Start the web app and PostgreSQL database:
    ```bash
    docker compose up -d --build
    ```
 
-3. Open [http://localhost:8080](http://localhost:8080) in your browser, sign up for an account, and start tracking movies and TV series.
+4. Open [http://localhost:8080](http://localhost:8080) in your browser, sign up for an account, and start tracking movies and TV series.
 
-4. To stop the containers:
+5. To stop the containers:
    ```bash
    docker compose down
    ```
-   *(Add `-v` if you also want to wipe the PostgreSQL volume.)*
+   *(Add `-v` if you also want to remove the PostgreSQL data volume.)*
 
 ## Manual Local Setup (Without Docker)
 
-1. Ensure PHP 8.2+ (with `pdo_pgsql` and `curl` extensions) and PostgreSQL 14+ are installed.
-2. Create a PostgreSQL database and initialize the schema:
+1. Ensure **PHP 8.2+** (with the `pdo_pgsql`, `mbstring`, and `curl` extensions) and **PostgreSQL 14+** are installed.
+2. Create a PostgreSQL database and load the schema:
    ```bash
    createdb tvcheckbox
    psql -d tvcheckbox -f db/init.sql
    ```
-3. Copy `.env.example` to `.env` and update `DB_HOST=localhost`, `DB_NAME`, `DB_USER`, `DB_PASS` (and optionally `TMDB_API_KEY`).
-4. Serve the `public/` directory:
+3. Copy `.env.example` to `.env` and update `DB_HOST=localhost`, `DB_NAME`, `DB_USER`, and `DB_PASS` to match your local PostgreSQL role (and optionally set `TMDB_API_KEY`):
+   ```bash
+   cp .env.example .env
+   ```
+4. Start PHP's built-in server pointing to `public/`:
    ```bash
    php -S localhost:8080 -t public
    ```
+5. Open [http://localhost:8080](http://localhost:8080) in your browser.
+
+## GitHub Pages Deployment
+
+The `docs/` directory contains a static, subpath-safe demo that runs directly on GitHub Pages without PHP or PostgreSQL (data is stored locally in the visitor's browser `localStorage`).
+
+In repository **Settings → Pages**:
+- **Source**: `Deploy from a branch`
+- **Branch**: `main`
+- **Folder**: `/docs`
 
 ## Project Structure
 
@@ -73,6 +85,11 @@ TVCheckbox/
 ├── db/
 │   └── init.sql                 # PostgreSQL schema (utente & dataset tables)
 ├── docs/                        # Static GitHub Pages demo (localStorage + demo/TMDB catalog)
+│   ├── index.html               # Landing page with 1-click Try Demo
+│   ├── app.html                 # Dashboard
+│   ├── auth/                    # Client-side login & signup pages
+│   ├── pages/                   # Details, favorites, watched, and search pages
+│   └── assets/                  # Subpath-safe CSS, JS (demo-backend.js), and images
 ├── public/                      # PHP web root
 │   ├── index.php                # Authenticated dashboard
 │   ├── home.html                # Public landing page
@@ -97,8 +114,8 @@ TVCheckbox/
 │       └── images/
 ├── src/                         # Non-public backend modules
 │   ├── config.php               # .env loader and env helpers
-│   ├── db.php                   # Shared PDO connection & auth guards
-│   └── demo_catalog.php         # Built-in demo movie & TV catalog
+│   ├── db.php                   # Shared PDO connection, auth guards, and origin check
+│   └── demo_catalog.php         # Built-in 24-title demo movie & TV catalog
 ├── Dockerfile
 ├── docker-compose.yml
 ├── .env.example
