@@ -1,0 +1,40 @@
+services:
+  web:
+    build: .
+    container_name: tvcheckbox-web
+    ports:
+      - "${APP_PORT:-8080}:80"
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-tvcheckbox}
+      DB_USER: ${DB_USER:-tvcheckbox}
+      DB_PASS: ${DB_PASS:-tvcheckbox_dev_password}
+      TMDB_API_KEY: ${TMDB_API_KEY:-}
+    volumes:
+      - ./src:/var/www/html/src
+      - ./public:/var/www/html/public
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    container_name: tvcheckbox-db
+    environment:
+      POSTGRES_DB: ${DB_NAME:-tvcheckbox}
+      POSTGRES_USER: ${DB_USER:-tvcheckbox}
+      POSTGRES_PASSWORD: ${DB_PASS:-tvcheckbox_dev_password}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-tvcheckbox} -d ${DB_NAME:-tvcheckbox}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  pgdata:

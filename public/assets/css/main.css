@@ -1,0 +1,469 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Caveat&family=Lobster&display=swap');
+
+:root {
+    --main-color: rgb(226, 182, 22);
+    --watched-color: rgb(12, 160, 229);
+    --favorites-color: #ef4444;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    min-height: 100%;
+}
+
+/* LANDING PAGE */
+.landing-body {
+    background: url("/assets/images/wallpaper.jpeg") center / cover no-repeat fixed;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.landing-wrapper {
+    width: 100%;
+    max-width: 900px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+}
+
+#logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2.5rem;
+}
+
+#logo img {
+    max-width: 100%;
+    height: auto;
+}
+
+#text {
+    font-size: 1.45rem;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+    margin-bottom: 2.5rem;
+}
+
+#btn-log-sign-in {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+}
+
+#btn-signup, #btn-login {
+    color: #111;
+    min-width: 150px;
+}
+
+#link {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+}
+
+#link a {
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+#link a:hover {
+    transform: scale(1.12);
+}
+
+#facebook { color: rgb(22, 111, 229); }
+#instagram { color: rgb(181, 0, 149); }
+#twitter { color: rgb(26, 140, 216); }
+#youtube { color: rgb(255, 0, 0); }
+
+#thanks {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+#thanks p {
+    color: #fff;
+    font-size: 1.6rem;
+    margin: 0;
+}
+
+#tmdb-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--main-color);
+    text-decoration: none;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2rem;
+    letter-spacing: 2px;
+}
+
+/* DASHBOARD */
+.dashboard-body {
+    background: url("/assets/images/s.jpg") center / cover fixed;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    height: 100%;
+    width: 260px;
+    position: fixed;
+    z-index: 1050;
+    top: 0;
+    left: 0;
+    background-color: #111;
+    overflow-x: hidden;
+    padding-top: 60px;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.6);
+}
+
+.sidebar.open {
+    transform: translateX(0);
+}
+
+.sidebar-list {
+    list-style: none;
+    padding: 0 0.75rem;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    height: calc(100% - 1rem);
+}
+
+.sidebar-greeting h4 {
+    text-align: center;
+    color: var(--main-color);
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.sidebar-list button {
+    width: 100%;
+    height: 60px;
+    font-size: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--main-color);
+}
+
+.sidebar-bottom-top {
+    margin-top: auto;
+}
+
+.sidebar-bottom {
+    margin-bottom: 1rem;
+}
+
+.sidebar .closebtn {
+    position: absolute;
+    top: 10px;
+    right: 18px;
+    font-size: 32px;
+    background: none;
+    border: none;
+    color: var(--main-color);
+    cursor: pointer;
+    line-height: 1;
+}
+
+.openbtn {
+    font-size: 20px;
+    cursor: pointer;
+    background-color: #111;
+    color: #fff;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+}
+
+.openbtn:hover {
+    background-color: #333;
+}
+
+/* NAVBAR */
+#navbar {
+    min-height: 58px;
+    width: 100%;
+    background-color: #111;
+    gap: 0.5rem;
+}
+
+#search-box {
+    width: 300px;
+}
+
+#search-box > input {
+    border-radius: 8px 0 0 8px;
+    border: none;
+}
+
+#search-box > button {
+    border-radius: 0 8px 8px 0;
+    border: none;
+    background-color: var(--main-color);
+    color: #111;
+    padding: 0 14px;
+    cursor: pointer;
+}
+
+.nav-shortcut {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 1rem;
+    transition: opacity 0.2s ease;
+}
+
+.nav-shortcut:hover {
+    opacity: 0.85;
+}
+
+.watched-link { color: var(--watched-color); }
+.favorites-link { color: var(--favorites-color); }
+
+/* FILTERS */
+.dropdown-menu {
+    background-color: #111;
+    border: 1px solid #333;
+}
+
+.form-check-label {
+    color: var(--main-color);
+}
+
+.form-check-input:checked {
+    background-color: var(--main-color);
+    border-color: var(--main-color);
+}
+
+/* DEMO BANNER */
+.demo-banner {
+    background: rgba(226, 182, 22, 0.14);
+    border-bottom: 1px solid rgba(226, 182, 22, 0.35);
+    color: #fef3c7;
+    text-align: center;
+    padding: 0.4rem 1rem;
+    font-size: 0.88rem;
+}
+
+.demo-banner code {
+    color: var(--main-color);
+}
+
+/* MAIN CONTAINER */
+.my-container {
+    padding: 1rem 2rem 3rem;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+/* CAROUSEL */
+#carousel1 {
+    min-height: 420px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 14px;
+    padding: 1.5rem 3.5rem 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.carousel-item {
+    cursor: pointer;
+}
+
+.carousel-slide-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    min-height: 360px;
+}
+
+.carousel-image img {
+    width: 240px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.carousel-details {
+    max-width: 650px;
+    color: #fff;
+}
+
+.carousel-details h1 {
+    color: var(--main-color);
+    font-size: 2.2rem;
+    font-family: 'Anton', sans-serif;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+}
+
+.carousel-details p {
+    color: #f3f4f6;
+    font-size: 1.45rem;
+    font-family: 'Caveat', cursive;
+    line-height: 1.4;
+}
+
+.loading-state {
+    color: #e5e7eb;
+    text-align: center;
+    padding: 4rem 1rem;
+    font-size: 1.2rem;
+}
+
+/* CLASSICS */
+.section-title {
+    color: #fff;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+
+.classics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 1.25rem;
+}
+
+.classic-card {
+    background: rgba(17, 17, 17, 0.75);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.classic-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.55);
+}
+
+.classic-card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    display: block;
+}
+
+.classic-card-title {
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 0.6rem 0.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* CONTACT POPUP */
+.contact-popup {
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    height: 100%;
+    position: fixed;
+    text-align: center;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 2000;
+}
+
+.contact-popup.visible {
+    display: block;
+}
+
+.contact-popup .helper {
+    display: inline-block;
+    height: 100%;
+    vertical-align: middle;
+}
+
+.contact-popup-card {
+    background-color: var(--main-color);
+    color: #111;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+    display: inline-block;
+    max-width: 440px;
+    vertical-align: middle;
+    width: 85%;
+    position: relative;
+    border-radius: 10px;
+    padding: 1.75rem 1.5rem;
+}
+
+.popupCloseButton {
+    background-color: #111;
+    border: 2px solid #111;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+    color: var(--main-color);
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    font-size: 20px;
+    line-height: 28px;
+    width: 32px;
+    height: 32px;
+    text-align: center;
+}
+
+.popupCloseButton:hover {
+    background-color: #333;
+}
+
+@media (max-width: 768px) {
+    #search-box {
+        width: 190px;
+    }
+
+    .nav-shortcut span {
+        display: none;
+    }
+
+    .carousel-slide-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    .carousel-image img {
+        width: 190px;
+        height: 280px;
+    }
+
+    #carousel1 {
+        padding: 1rem 2rem 2.5rem;
+    }
+
+    .my-container {
+        padding: 1rem;
+    }
+}
